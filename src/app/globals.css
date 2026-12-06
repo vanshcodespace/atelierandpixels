@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-burgundy: #720d20;
+  --color-burgundy-dark: #570817;
+  --color-dusty-rose: #a64d5d;
+  --color-soft-rose: #d8b5b5;
+  --color-ivory: #f5efe8;
+  --color-ivory-soft: #faf6f1;
+  --color-ivory-dark: #eae0d4;
+  --color-charcoal: #29251f;
+  --color-charcoal-muted: #5b5349;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f5efe8;
+    color: #29251f;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f5efe8;
+    color: #29251f;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #720d20;
+    color: #f5efe8;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle editorial paper grain overlay */
+.editorial-grain {
+  background-image: radial-gradient(
+    rgba(41, 37, 31, 0.045) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 18px 18px;
+}
+
+/* Refined focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #720d20;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
